@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>部室の鍵管理 | 吹奏楽部</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- LIFF SDK (LINE公式CDN) -->
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <!-- Supabase JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- 設定（LIFF ID / Supabase接続情報） -->
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>🔑 部室の鍵管理</h1>
+    <p class="subtitle">吹奏楽部</p>
+  </header>
+
+  <!-- デモモード（Supabase未設定）のときだけ小さく表示されます -->
+  <p id="demoNotice" class="demo-notice" hidden>
+    デモモードで動作中です（この端末の中だけに保存されます。全員で共有するには Supabase の設定が必要です）
+  </p>
+  <p id="liffNotice" class="demo-notice" hidden></p>
+
+  <main>
+    <!-- ===== 部室の状態 ===== -->
+    <section id="roomBanner" class="room-banner is-closed">
+      <div id="roomStatus" class="room-status">読み込み中…</div>
+      <div id="roomDetail" class="room-detail"></div>
+    </section>
+
+    <!-- ===== 報告者 ===== -->
+    <section class="card">
+      <h2>報告する人</h2>
+      <div id="lineUser" class="line-user" hidden>
+        <img id="lineUserIcon" class="line-user-icon" alt="" hidden>
+        <span>LINEの名前：<strong id="lineUserName"></strong></span>
+      </div>
+      <label id="memberSelectWrap" class="field">
+        <span>あなたの名前を選んでください</span>
+        <select id="memberSelect"></select>
+      </label>
+      <div class="action-buttons">
+        <button id="openBtn" class="btn btn-open" type="button">🔓 開けました</button>
+        <button id="closeBtn" class="btn btn-close" type="button">🔒 閉めました</button>
+      </div>
+    </section>
+
+    <!-- ===== 鍵持ち ===== -->
+    <section class="card">
+      <h2>今の鍵持ち（3人）</h2>
+      <div id="holderGrid" class="holder-grid"></div>
+    </section>
+
+    <!-- ===== 共有 ===== -->
+    <section class="card">
+      <h2>共有</h2>
+      <button id="shareBtn" class="btn btn-share" type="button">LINEで今の状態を共有</button>
+    </section>
+
+    <!-- ===== 履歴 ===== -->
+    <section class="card">
+      <h2>履歴</h2>
+      <ul id="eventList" class="event-list"></ul>
+      <p id="eventEmpty" class="empty" hidden>まだ履歴がありません</p>
+    </section>
+
+    <!-- ===== メンバー管理 ===== -->
+    <section class="card">
+      <h2>メンバー管理</h2>
+      <ul id="memberList" class="member-list"></ul>
+      <form id="addMemberForm" class="add-member">
+        <input id="newMemberName" type="text" placeholder="新しいメンバーの名前" maxlength="30" required>
+        <button class="btn btn-small" type="submit">追加</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>部室の鍵管理（LIFF版）</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

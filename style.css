@@ -1,0 +1,119 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: #f5f6f5;
+  color: #222;
+  -webkit-text-size-adjust: 100%;
+}
+.app-header {
+  background: #06c755; /* LINEグリーン */
+  color: #fff;
+  padding: 16px;
+  text-align: center;
+}
+.app-header h1 { margin: 0; font-size: 22px; }
+.subtitle { margin: 4px 0 0; font-size: 13px; opacity: .9; }
+
+.demo-notice {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: #7a5b00;
+  background: #fff4cc;
+  text-align: center;
+}
+main { max-width: 560px; margin: 0 auto; padding: 12px; }
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.card h2 { margin: 0 0 10px; font-size: 16px; }
+
+/* 部室バナー */
+.room-banner {
+  border-radius: 12px;
+  padding: 20px 14px;
+  margin-bottom: 12px;
+  text-align: center;
+  color: #fff;
+}
+.room-banner.is-open  { background: #1db954; }
+.room-banner.is-closed { background: #6b7280; }
+.room-status { font-size: 26px; font-weight: 800; }
+.room-detail { margin-top: 6px; font-size: 13px; opacity: .95; }
+
+/* フォーム・ボタン */
+.field { display: block; margin-bottom: 10px; font-size: 14px; }
+.field span { display: block; margin-bottom: 4px; }
+select, input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px; /* iOSでズームしない下限 */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+}
+.action-buttons { display: flex; gap: 10px; }
+.btn {
+  flex: 1;
+  padding: 14px 8px;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #fff;
+}
+.btn:active { opacity: .8; }
+.btn-open  { background: #1db954; }
+.btn-close { background: #4b5563; }
+.btn-share { background: #06c755; width: 100%; }
+.btn-small {
+  flex: none;
+  padding: 8px 14px;
+  font-size: 14px;
+  background: #06c755;
+}
+.btn-handover { background: #2563eb; width: 100%; padding: 10px 8px; font-size: 14px; margin-top: 8px; }
+
+.line-user { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; }
+.line-user-icon { width: 32px; height: 32px; border-radius: 50%; }
+
+/* 鍵持ちカード */
+.holder-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 480px) { .holder-grid { grid-template-columns: repeat(3, 1fr); } }
+.holder-card {
+  border: 2px solid #06c755;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  background: #f0fdf4;
+}
+.holder-key { font-size: 12px; color: #555; }
+.holder-name { font-size: 20px; font-weight: 800; margin: 4px 0; word-break: break-all; }
+.holder-since { font-size: 12px; color: #555; }
+.holder-card select { margin-top: 8px; }
+
+/* 履歴 */
+.event-list { list-style: none; margin: 0; padding: 0; }
+.event-list li {
+  padding: 8px 0 8px 10px;
+  border-left: 3px solid #ddd;
+  margin-left: 4px;
+  font-size: 14px;
+}
+.event-list .event-time { display: block; font-size: 11px; color: #888; }
+.empty { color: #888; font-size: 13px; }
+
+/* メンバー管理 */
+.member-list { list-style: none; margin: 0 0 10px; padding: 0; }
+.member-list li { display: flex; gap: 8px; margin-bottom: 8px; }
+.member-list input { flex: 1; }
+.add-member { display: flex; gap: 8px; }
+.add-member input { flex: 1; }
+
+.app-footer { text-align: center; color: #999; padding: 12px; }
